@@ -1,51 +1,48 @@
-# M.A.X. Desktop Build Status
+# MAX Native Desktop Build Status
 
-**Build type:** Native local macOS desktop app  
-**Product:** M.A.X. — My Always-on eXecutive  
-**Target:** Intel x86_64, macOS Monterey 12.7.6+, Python 3.10+ (Python 3.12 preferred)
+**Product:** MAX — My Always-on eXecutive  
+**Application type:** one native Tkinter Mac desktop app  
+**Target:** Intel x86_64 · macOS Monterey 12.7.6 · 16 GB RAM · Python 3.12 preferred
 
-## Implemented in source
+## Implemented
 
-- Native Tkinter reactor UI and workspace panels.
-- OpenRouter, Groq, Ollama and custom OpenAI-compatible provider support.
-- Server-sent-event streamed responses and bounded pre-stream fallback.
-- Temperature and token settings.
-- SQLite conversation history, user-editable/searchable memories, and one-time private-profile import.
-- Notes, tasks, reminders, routines and daily summaries.
-- Three-stage bounded agent workflow and a fixed set of confirmation-gated tools.
-- Skills, read/write access to one authorised workspace, and backup-before-write.
-- Optional remote HTTPS Streamable HTTP MCP client with public-IP validation and per-call approvals.
-- Optional push-to-talk speech recognition; local macOS speech output.
-- Research with source links when Tavily is configured, browser search hand-off otherwise.
-- CSV profiling, read-only defensive source/config review, NASA APOD/NEO viewer.
-- Private settings file, diagnostics, native app installer and launch script.
+- Native Tkinter interface with an animated reactor and seven modes.
+- One shared AI orchestration layer and conversation history.
+- OpenRouter, Groq, Ollama and custom OpenAI-compatible providers.
+- Streaming responses, model settings and configured pre-response fallback.
+- SQLite memory, editable memories, notes, conversations and backups.
+- Page/slide-aware document ingestion, local retrieval and source excerpts.
+- Quiz creation, quiz-attempt history, flashcards and SM-2 spaced repetition.
+- Lightweight CRM contacts/deals, startup-plan prompts and expense records.
+- Sourced research integration when Tavily is configured.
+- Tasks, reminders and local productivity workflows.
+- Creator drafting and Developer read-only code review.
+- Patch preview, approval and backup-before-write.
+- Optional push-to-talk, Groq audio transcription and local macOS speech output.
+- Installer, launcher, optional dependency scripts and diagnostics.
 
 ## Validation completed in the build environment
 
-- 18 Python unit tests passed.
-- Python compile checks passed.
-- Bash syntax checks passed for installer, setup and launch scripts.
-- macOS Info.plist template parsed.
-- Tkinter GUI smoke test opened 16 feature panels and shut down cleanly under Xvfb.
-- Simulated macOS installer smoke test created the .app layout, support directory, virtual environment and copied first-run profile.
-- ZIP integrity/content checks passed. The public source archive excludes the private profile and secrets.
+- **18/18 Python unit tests passed.**
+- Python `compileall` passed.
+- Bash syntax checks passed for installer, launcher, app-bundle, optional setup and diagnostic scripts.
+- Tkinter/Xvfb smoke test constructed the window, entered/exited the event loop and rendered all ten navigation views.
+- The smoke test confirmed one-time import of the local profile into SQLite.
+- Diagnostic script completed; core Python/Tk/SQLite checks passed.
 
-## Not yet validated on the target Mac
+A startup defect discovered in the GUI smoke test was fixed: Tk variables are now created after the root window.
 
-- Actual macOS Monterey 12.7.6 Intel launch and performance.
-- Real OpenRouter/Groq credentials and provider streaming.
-- Installed/running Ollama endpoint and model.
-- Microphone permissions, PyAudio compatibility and actual speech recognition.
-- Native macOS `say` playback and opening allowlisted applications.
-- Gatekeeper behaviour and native app bundle launch on the user's machine.
-- External Tavily, NASA and MCP service calls.
+## Optional / partial
 
-## Not included / unavailable
+- PDF extraction requires the optional `pypdf` package.
+- Microphone input requires optional SpeechRecognition and PyAudio packages plus macOS microphone permission; speech audio is sent to Google's transcription service after consent.
+- Audio transcription requires a Groq API key and sends the selected file to Groq.
+- Web research requires a Tavily key for sourced in-app results.
+- Ollama requires an already installed/running local service and model.
+- Provider connections require real credentials/network access.
+- Reminders are checked while MAX is running; no closed-app notification service is included.
+- Business tooling is a lightweight personal CRM/planning ledger, not a tax/accounting-certified ERP.
 
-- Full-duplex live voice and always-on system wake word.
-- Arbitrary shell command execution or unattended desktop automation.
-- Local stdio MCP and OAuth-based Google/Apple integrations.
-- Cloud memory sync, closed-app notifications, native auto-update.
-- Signed/notarised public distribution.
+## Not tested on the physical Mac
 
-A feature marked implemented in source is not a claim that the remote provider, optional dependency or physical Mac interaction was end-to-end tested.
+The build environment is Linux x86_64. It does not verify Monterey-specific rendering, the Mac's exact Tk build, macOS `say`, microphone access, PyAudio compilation, native `.app` launch, Gatekeeper, Intel performance or live provider credentials. The generated app bundle is unsigned and not notarised.
