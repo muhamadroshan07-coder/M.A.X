@@ -23,7 +23,7 @@
 
 ## Validation completed in the build environment
 
-- **18/18 Python unit tests passed.**
+- **19/19 Python unit tests passed.**
 - Python `compileall` passed.
 - Bash syntax checks passed for installer, launcher, app-bundle, optional setup and diagnostic scripts.
 - Tkinter/Xvfb smoke test constructed the window, entered/exited the event loop and rendered all ten navigation views.
@@ -46,3 +46,5 @@ A startup defect discovered in the GUI smoke test was fixed: Tk variables are no
 ## Not tested on the physical Mac
 
 The build environment is Linux x86_64. It does not verify Monterey-specific rendering, the Mac's exact Tk build, macOS `say`, microphone access, PyAudio compilation, native `.app` launch, Gatekeeper, Intel performance or live provider credentials. The generated app bundle is unsigned and not notarised.
+
+- Added dependency-free XLSX cell extraction (OOXML) with XML-size and 50,000-cell limits; verified by a new unit test.
