@@ -22,3 +22,16 @@ face-auth-service/.env
 face-auth-service/data/
 face-auth-service/models/*.onnx
 face-auth-service/models/*.part
+
+# M.A.X. private desktop data and credentials
+desktop/.env
+desktop/.env.*
+!desktop/.env.example
+desktop/data/MAX_PROFILE.md
+desktop/data/*.sqlite3*
+desktop/*.sqlite3*
+desktop/logs/
+desktop/.venv/
+desktop/__pycache__/
+desktop/**/__pycache__/
+desktop/**/*.pyc
