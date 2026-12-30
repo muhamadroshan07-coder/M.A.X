@@ -1,51 +1,69 @@
-# M.A.X. — Mac Desktop App
+# MAX — Native Mac Desktop Application
 
-M.A.X. is a native macOS desktop application with a local-first design. Its interface uses Tkinter and a lightweight animated reactor; local conversations, memories and productivity data use SQLite. The app can use local Ollama inference or compatible remote model APIs.
+MAX is a single native macOS desktop assistant. It is **not a hosted website** and does not need a browser, account, cloud database or separate local web server.
 
-## Target platform
+The tested package is distributed as `MAX_Mac_Desktop_App.zip` (personal profile seed) and `MAX_Mac_Desktop_Source.zip` (generic profile template) with the current project delivery. Extract the archive; its root folder is `MAX_Mac_Desktop/`.
 
-Designed for Intel x86_64 Macs running macOS Monterey 12.7.6 or later, with Python 3.10+ and Tkinter. Python 3.12 is preferred on the target machine. No Homebrew installation, Apple Silicon or global Python packages are required.
+## Platform
+
+- Intel x86_64 Mac.
+- macOS Monterey 12.7.6 target.
+- Python 3.10+ with Tkinter; Python 3.12 preferred.
+- 16 GB RAM target.
+- No Homebrew, Node.js, Docker, Rust, GPU or Apple Silicon requirement.
 
 ## Install
 
-1. Download and extract [the desktop source package](M.A.X_Mac_Desktop_Source.zip), or use the `desktop/` directory in this repository.
-2. In Finder, open the extracted folder.
-3. Double-click `install_max_app.command`.
-4. Launch **M.A.X.** from Applications, Launchpad or Spotlight.
+```bash
+cd ~/Applications/MAX_Mac_Desktop
+chmod +x install_mac.command start_max.command create_app_bundle.command diagnose.command
+./install_mac.command
+```
 
-The installer creates `~/Applications/MAX.app`, places the app runtime under `~/Library/Application Support/MAX/Desktop`, creates a project-local virtual environment and keeps personal data under `~/.max`. It does not install global packages or alter shell startup files. On first use macOS may show a Gatekeeper warning because this locally generated app is not signed/notarised.
+Then run `./start_max.command`, or create a clickable `~/Applications/MAX.app` using `./create_app_bundle.command`. Keep the source folder at the same location after creating the app bundle because its launcher points to that folder.
 
-## First run and profile
+The installer checks Python, Tkinter and SQLite, creates a local `.venv`, and writes MAX's private data folders under `~/.max`. It does not install system packages or change shell configuration.
 
-The personalised download contains `data/MAX_PROFILE.md`, a local-only context profile based on information the user previously supplied. On first launch it is copied to `~/.max/MAX_PROFILE.md` and indexed in local SQLite. The app installer will not overwrite the private profile on future upgrades. Edit or remove memories using the Memory panel. The public source archive contains only `MAX_PROFILE.template.md`, never the actual profile.
+## Modes and features
 
-Keep the personalised archive private. It contains personal context even though it contains no API credentials.
+- **General:** everyday assistance and planning.
+- **Study:** local PDF/DOCX/PPTX/TXT/Markdown/CSV/JSON ingestion, page/slide-aware retrieval, source excerpts, quiz creation and SM-2 flashcard review. PDF parsing is optional.
+- **Business:** startup planning, contacts, sales opportunities, expense records and transparent arithmetic.
+- **Research:** sourced web search using Tavily when configured; otherwise MAX only opens a manual browser search.
+- **Productivity:** tasks, notes and reminders.
+- **Creator:** original video, social and presentation drafting.
+- **Developer:** read-only project review and patch previews. Applying a patch requires confirmation and backs up existing files.
 
-## AI provider setup
+All modes share the same conversation store, memory and provider configuration.
 
-Open **Settings** and select OpenRouter, Groq, Ollama or Custom. Add API keys only in the Settings screen; they are stored in `~/.max/.env` with restrictive permissions. OpenRouter defaults to `openrouter/free`; provider availability and free capacity can change. Ollama must already be installed and running, and its model must already be pulled. For a custom remote endpoint use HTTPS; plain HTTP is restricted to loopback.
+## AI providers
 
-Streaming, temperature, output-token limits and pre-stream transient fallback are supported. Fallback does not replay a partial answer. Remote model inference sends the active conversation plus only profile/memory snippets relevant to the current request after a first-use privacy notice.
+OpenRouter, Groq, local Ollama and custom OpenAI-compatible endpoints are supported. Configure a provider from **Settings**; do not put keys in source code or ordinary memory. Streaming and configured pre-response fallback are supported. Fallback is never attempted after partial output and does not silently switch to a paid provider.
 
-## Main capabilities
+## Optional features
 
-- Local SQLite chat history, searchable memory, profile context, notes, tasks, reminders and routines.
-- OpenAI-compatible streaming providers, explicit provider selection and fallback.
-- Bounded planner → specialist → reviewer workflow.
-- Allowlisted built-in tools with per-action confirmation.
-- Markdown skills and optional remote HTTPS Streamable HTTP MCP connectors (each connector/tool call asks for confirmation).
-- Push-to-talk speech recognition is optional; the current adapter sends captured audio to Google's speech service after a disclosure. macOS `say` speech output is local/offline.
-- Sourced research through Tavily when configured; without it, M.A.X. hands off to a browser search and does not claim to have retrieved results.
-- Workspace file access is confined to `~/MAX_WORKSPACE`; writes are previewed/approved and existing files are backed up.
-- Local CSV profiling, a read-only defensive source review, and on-demand NASA APOD/near-Earth object feeds.
-- Diagnostics, installer and unit tests.
+- PDF extraction: `./install_optional_docs.command` installs pinned `pypdf`.
+- Push-to-talk: `./install_optional_voice.command` installs optional SpeechRecognition/PyAudio. Captured speech is sent to Google's recognition service only after the in-app consent prompt.
+- Audio-file transcription: a selected file is sent to Groq after an explicit confirmation.
+- Local speech output: macOS `say`, offline.
 
-## Privacy and safety
+Scanned-document OCR, YouTube transcript ingestion, always-on wake-word, full-duplex voice, MCP connectors, OAuth calendar/email sync, background reminders when MAX is closed, full ERP/inventory/accounting and arbitrary shell execution are not included.
 
-Personal data, profile, memory and notes remain local unless the user explicitly sends relevant context to a cloud provider or external connector. API keys are not saved in conversation memory or logs. There is no general shell-execution tool. Destructive or external actions require confirmation. Imported documents and web content are treated as untrusted reference data.
+## Local data
 
-## Validation and known limits
+- `~/.max/data/max.sqlite3`: chat history, memories, notes, document chunks, flashcards, tasks, reminders, CRM and research records.
+- `~/.max/documents/`: imported document copies.
+- `~/.max/backups/`: manual database/document backups.
+- `~/.max/.env`: provider credentials, mode 0600.
 
-The source includes automated tests and has passed local compile, UI-panel and simulated installer smoke checks in a Linux test environment. It has not yet been run on the physical Monterey/Intel Mac. Real credentials, Ollama, microphone hardware, macOS `say`, application launching and Monterey-specific rendering need on-device testing.
+The personalised archive includes `USER_PROFILE.md`; MAX imports it into local memory once. The generic source archive excludes that file and provides `USER_PROFILE.template.md`. Personal context is never required for the app to launch.
 
-Full-duplex voice, a system-wide wake word, OAuth-based Google/Apple account connectors, cloud sync, closed-app notifications, local stdio MCP, arbitrary shell execution, auto-updates and a signed/notarised distribution are not included.
+## Test and diagnose
+
+```bash
+./diagnose.command
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m compileall -q app.py max_core tests scripts
+```
+
+18 tests pass in the current build environment. The UI has also passed a Linux Xvfb startup/navigation/shutdown smoke test. The real Monterey/Intel Mac, its microphone, macOS speech, Gatekeeper and provider credentials have not yet been verified on-device.
