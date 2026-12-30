@@ -1,27 +1,27 @@
 # M.A.X. — My Always-on eXecutive
 
-**Primary deliverable: a native macOS desktop application.** The `desktop/` directory contains the lightweight Tkinter app, local AI runtime, SQLite memory, voice controls, productivity workspace, bounded agents, research tools, diagnostics and Mac installer. M.A.X. is not dependent on a hosted website.
+M.A.X. is being developed as a **native Mac desktop personal assistant**, not as a second website. This integration keeps the existing browser-era materials in the repository but makes the local Mac application the primary product direction.
 
-## Install on macOS Monterey
+## Native desktop package
 
-1. Download and extract the repository.
-2. Open `desktop/` in Finder.
-3. Double-click `install_max_app.command`.
-4. Launch **M.A.X.** from `~/Applications`, Launchpad or Spotlight.
-5. Open Settings and configure a provider. Ollama can be selected for local inference; OpenRouter, Groq and custom OpenAI-compatible endpoints use their configured credentials.
+The complete Monterey-oriented desktop source package is delivered separately with this work as **MAX_Mac_Desktop_App.zip** (personalised first-run profile) and **MAX_Mac_Desktop_Source.zip** (generic template profile; no private profile). Extract the archive and open its `desktop/` folder.
 
-No Homebrew or global Python package installation is assumed. The installer creates a local virtual environment and a standard `.app` bundle. See [`desktop/README.md`](desktop/README.md) for details, privacy boundaries, voice setup, testing and limitations.
+1. On your Mac, double-click `install_max_app.command`.
+2. If Gatekeeper blocks this locally generated, unsigned app, Control-click the command file, choose **Open**, and confirm that you trust the downloaded source.
+3. Launch **M.A.X.** from `~/Applications`, Launchpad or Spotlight.
 
-## Repository contents
+The installer creates a lightweight `.app` bundle, a private local virtual environment and a user workspace. It does not require Homebrew, Apple Silicon or global Python packages. Installation details, provider setup, voice disclosure, privacy boundaries and known limitations are documented in [`desktop/README.md`](desktop/README.md). Validation and limitations are listed in [`desktop/BUILD_STATUS.md`](desktop/BUILD_STATUS.md).
 
-- `desktop/` — native Mac app, modules, docs, tests and installer.
-- `github-pages-site/`, `supabase/`, `agent-runtime/`, and `browser-companion/` — retained earlier browser/hosted and local-agent source. These are not required to launch the native desktop app.
-- `engine/` and `interface/` — retained upstream/reference source trees; not bundled into the Mac desktop runtime.
+## Desktop architecture
 
-## Design principle
+The downloadable native application uses Tkinter, Python's standard library and local SQLite for the app shell, conversations, memory, notes, tasks, reminders and routines. Its optional AI layer supports OpenAI-compatible streaming providers, bounded agents, selected approved tools, research and local productivity functions. App credentials and private user context stay outside source control.
 
-One product identity and one desktop application. Compatible features were implemented in M.A.X.'s own modules. Large duplicate frameworks, the old desktop interface, biometric face gate, heavyweight ML/DL packages and unrelated modules were not imported.
+## Existing repository material
 
-## Validation status
+The existing static browser workspace, Supabase Edge Function, browser companion and upstream reference trees remain in their original areas. They are not required to run the Mac desktop app. The integration deliberately did not merge the old desktop UI, biometric gate, large ML/DL stacks or unrelated product modules.
 
-The desktop source has automated unit tests, syntax/compile checks, a Tkinter multi-panel smoke test and a simulated installer smoke test. It has **not yet been validated on a physical Intel Mac running macOS Monterey**, and real provider credentials, microphone hardware and system speech need on-device testing. No API secrets are included. The personalised `desktop/data/MAX_PROFILE.md` is private and excluded from Git.
+## Build status
+
+The desktop source package passed 18 automated unit tests, Python compile checks, shell syntax checks, a 16-panel Tkinter smoke test and a simulated macOS installer smoke test in this environment. It has **not** yet been verified on the physical Intel Mac running Monterey. Real API credentials, microphone hardware, macOS speech and Gatekeeper/app launch still require on-device verification.
+
+The personalised desktop archive includes a local profile based on previously supplied context. Keep it private. The generic source archive excludes that profile. No API secrets are included in either archive.
