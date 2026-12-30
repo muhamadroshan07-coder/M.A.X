@@ -27,7 +27,7 @@ The installer checks Python, Tkinter and SQLite, creates a local `.venv`, and wr
 ## Modes and features
 
 - **General:** everyday assistance and planning.
-- **Study:** local PDF/DOCX/PPTX/TXT/Markdown/CSV/JSON ingestion, page/slide-aware retrieval, source excerpts, quiz creation and SM-2 flashcard review. PDF parsing is optional.
+- **Study:** local PDF/DOCX/PPTX/XLSX/TXT/Markdown/CSV/JSON ingestion, page/slide-aware retrieval, source excerpts, quiz creation and SM-2 flashcard review. PDF parsing is optional.
 - **Business:** startup planning, contacts, sales opportunities, expense records and transparent arithmetic.
 - **Research:** sourced web search using Tavily when configured; otherwise MAX only opens a manual browser search.
 - **Productivity:** tasks, notes and reminders.
@@ -67,3 +67,5 @@ The personalised archive includes `USER_PROFILE.md`; MAX imports it into local m
 ```
 
 18 tests pass in the current build environment. The UI has also passed a Linux Xvfb startup/navigation/shutdown smoke test. The real Monterey/Intel Mac, its microphone, macOS speech, Gatekeeper and provider credentials have not yet been verified on-device.
+
+Repository research: see [REPOSITORY_AUDIT_2026-12-30.md](REPOSITORY_AUDIT_2026-12-30.md) for verified upstream URLs, licences, maintenance checks and integration decisions.
