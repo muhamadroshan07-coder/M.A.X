@@ -1,21 +1,18 @@
-# Third-party notices and licence constraints
+# Third-party repository and licence review for MAX
 
-This project contains source code from the three user-supplied repositories. The original licence files, history/notice files, source documentation and copyright notices are retained with each source tree.
+The native application was independently implemented in Python/Tkinter and SQLite. The ten requested repositories were inspected for features, architecture, current status and licences. Large frameworks were not bulk-imported.
 
-## OpenJarvis
+| Repository | Licence / status observed | Treatment in MAX |
+|---|---|---|
+| sachincse/ai-study-companion | MIT licence file present. Python study/RAG implementation. | Adapted page-aware retrieval, cited tutoring, quiz validation and SM-2 workflow ideas; no source files copied. |
+| YashRai0/ai-study-assistant | No repository licence file was located during review. Node/Express, MongoDB and Redis/BullMQ stack. | Feature and architecture review only; no code copied. |
+| d-senyaka/Mentor-Maximus | MIT. LangChain/Transformers/FAISS-oriented local PDF tutor. | Adapted slide/page mapping and flashcard workflow ideas; no source copied. |
+| melgarafael/DeskcommCRM | MIT. Large Next.js/Supabase/WhatsApp CRM. | Adapted lightweight contact/opportunity pipeline concepts; no code or server stack copied. |
+| twentyhq/twenty | AGPLv3 for most platform code, with specific MIT packages and an application-interface exception. | No platform code copied; local contacts/deals use an independent schema. |
+| frappe/erpnext | GPL-3.0. Full ERP suite. | No code copied; lightweight expense/planning features only. |
+| shinpr/ai-business-planner | MIT. Agent/workflow instruction repository. | Adapted evidence → assumptions → MVP → validation planning logic; no task files copied verbatim. |
+| langgenius/dify | Apache-2.0. Large RAG/workflow platform. | Used modular orchestration and provider architecture concepts; no deployment or source code copied. |
+| khoj-ai/khoj | AGPL-3.0. Its contribution guide states the project is in maintenance mode. | No code copied; implemented local SQLite memory and search independently. |
+| n8n-io/n8n | Sustainable Use License with enterprise-only file exclusions. | No n8n code embedded; local reminders/workflows are independent. |
 
-`engine/OpenJarvis/LICENSE` — Apache License 2.0. The integration patch in `engine/OpenJarvis/src/openjarvis/engine/cloud.py` adds custom OpenAI-compatible endpoint model discovery/routing. The rest of the upstream tree is included as supplied.
-
-## Open WebUI
-
-`interface/OpenWebUI/LICENSE`, `LICENSE_HISTORY`, and `LICENSE_NOTICE` are retained. The source licence permits rebranding only in specified circumstances. This C.A.L.V.I.S. rebrand relies on the licence exception for deployments with **no more than 50 end users in any rolling 30-day period**. For more than 50 users, or deployments outside that exception, do not remove/alter Open WebUI branding without specific prior written permission or an applicable enterprise licence. Upstream notices and attribution have not been removed.
-
-The app shell changes are limited to the configured runtime name, browser title, app-name constant, onboarding identity text, and primary app icon assets. Comments warning about the licence have been retained. The built-in visualization tool default in `backend/open_webui/utils/tools.py` is changed to enabled for C.A.L.V.I.S.; an individual model can explicitly opt out through its `meta.builtinTools.visualizations` setting.
-
-## Mark LVIII
-
-`extensions/Mark-LVIII/LICENSE` — Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). This source is included as a separate, optional extension reference and is **not** auto-loaded. The licence prohibits commercial use and requires attribution for permitted reuse. Keep this extension separate and do not use it in a commercial product without permission from its rights holder.
-
-## Important
-
-This is a software packaging and integration note, not legal advice. Third-party dependencies and files inside each upstream repository may have additional licences. Review the retained licence files and upstream notices before redistribution or commercial use.
+This is an engineering-level review, not legal advice. Re-check each repository's current licence and per-file notices before any future code reuse or redistribution.
